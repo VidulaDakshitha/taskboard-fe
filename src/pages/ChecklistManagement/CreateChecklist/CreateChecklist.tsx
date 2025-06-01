@@ -326,7 +326,7 @@ GetUsers()
               <select disabled={property==""} onChange={(e)=>setUser(e.target.value)} value={user} className=" mt-1 checklist-select">
                 <option value="">Select User</option>
                 {userData && userData.map((value:any,index:number)=>(
-                  !value.is_super_admin && value.is_verified && value.is_active? <option value={value.id}>{value.first_name} {value.last_name}  {value.is_admin?'(Admin)':'(User)'}</option>:null                ))}
+                  !value.is_super_admin && value.is_active? <option key={value.id} value={value.id}>{value.first_name} {value.last_name}  {value.is_admin?'(Admin)':'(User)'}</option>:null                ))}
               </select>
           </div>
 
