@@ -1,0 +1,128 @@
+.form-control {
+    &:focus {
+        border-color: #ced4da;
+        box-shadow: none;
+    }
+}
+
+textarea.form-control {
+    resize: none;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.breadcrumb {
+    margin: 0;
+    color: #666;
+    cursor: pointer;
+}
+
+.register-modal-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background: #0056b3;
+    }
+}
+
+.permissions-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+
+    h5 {
+        margin-bottom: 15px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .form-check {
+        margin-right: 20px;
+        
+        .form-check-input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            color: #495057;
+        }
+    }
+}
+
+.gap-4 {
+    gap: 1.5rem;
+}
+
+.permissions-table-container {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    h4 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+}
+
+.permissions-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        color: #495057;
+        text-transform: capitalize;
+    }
+
+    td {
+        color: #6c757d;
+    }
+
+    .form-check {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+
+        .form-check-input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+    }
+}
+
+.btn-primary {
+    background: #007bff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background: #0056b3;
+    }
+} 
