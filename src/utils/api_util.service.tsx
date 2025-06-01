@@ -3,7 +3,7 @@ import axios from 'axios';
 
 
 const api = axios.create({
-  baseURL: "http://taskboard-be-dev.us-east-1.elasticbeanstalk.com/api/v1"//process.env.REACT_APP_BASE_URL,
+  baseURL: "https://prod.api.thetaskboard.com/api/v1"//process.env.REACT_APP_BASE_URL,
 });
 
 
