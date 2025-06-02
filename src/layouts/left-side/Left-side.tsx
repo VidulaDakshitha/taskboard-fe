@@ -86,12 +86,12 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
                 <Link to="/company" className="dropdown-nav-links">Company</Link>
               </li>}   
 
-              {/* {(type == 'admin' || type == 'super') && (
+ {/*               {(type == 'admin' || type == 'super') && (
                 <li className={`dropdown-item ${path === '/role-management' ? 'active' : ''}`}>
                     <span><img className='pe-3' src={checklist} /></span>
                     <Link to="/role-management" className="dropdown-nav-links">Role Management</Link>
                 </li>
-              )} */}
+              )}  */}
 
               {(type=='admin' || type == 'super') &&      <li className={`dropdown-item ${path === '/template-management' || path.includes('/create-template/') ||  path.includes('/view-template/')? 'active' : ''}`}>
               <span><img className='pe-3' src={checklist} /></span>
