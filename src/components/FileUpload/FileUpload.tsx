@@ -264,11 +264,11 @@ const FileUpload: React.FC<FileUploadProps> = ({ accept, onImagesChange, update_
                     {image.expense_image.endsWith('.pdf') ? (
                         <img width={'35px'} height={'38px'} src={pdf} alt={`PDF ${index}`} />
                     ) : image.expense_image.startsWith('video') ? (
-                        <video width="75" height="75" controls={false} poster={`https://taskboard-images.s3.amazonaws.com/${image.expense_image}`}>
-                            <source src={`https://taskboard-images.s3.amazonaws.com/${image.expense_image}`} />
+                        <video width="75" height="75" controls={false} poster={`https://app-taskboard-images.s3.amazonaws.com/${image.expense_image}`}>
+                            <source src={`https://app-taskboard-images.s3.amazonaws.com/${image.expense_image}`} />
                         </video>
                     ) : (
-                        <img width={'75px'} height={'75px'} src={`https://taskboard-images.s3.amazonaws.com/${image.expense_image}`} alt={`Selected ${index}`} />
+                        <img width={'75px'} height={'75px'} src={`https://app-taskboard-images.s3.amazonaws.com/${image.expense_image}`} alt={`Selected ${index}`} />
                     )}
                     &nbsp;&nbsp;
                     <span className='file_name'>{image.expense_image}</span>

@@ -114,7 +114,7 @@ type InputProps = {
   {type !== "attachment" && type !== "files" && data && data.map((value: any) => (
     value.source_url.endsWith(".mp4") ? (
       <video width={200} className='ms-3' controls>
-        <source src={"https://taskboard-images.s3.amazonaws.com/" + value.source_url} type="video/mp4" />
+        <source src={"https://app-taskboard-images.s3.amazonaws.com/" + value.source_url} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
     ) : (
@@ -123,7 +123,7 @@ type InputProps = {
         className='ms-3' 
         src={value.source_url.includes('.pdf')
           ? "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/400px-PDF_file_icon.svg.png"
-          : ("https://taskboard-images.s3.amazonaws.com/" + value.source_url)
+          : ("https://app-taskboard-images.s3.amazonaws.com/" + value.source_url)
         } 
         alt={value.source_url.includes('.pdf') ? "PDF Icon" : "Image"}
       />
@@ -133,13 +133,13 @@ type InputProps = {
 
 
 {type === "attachment" && 
-                <img width={75} className='ms-3' src={"https://taskboard-images.s3.amazonaws.com/"+data.value} />
+                <img width={75} className='ms-3' src={"https://app-taskboard-images.s3.amazonaws.com/"+data.value} />
       
               }
 
 
 {type === "files" && 
-                <a href={"https://taskboard-images.s3.amazonaws.com/"+data.value}>{data.value}</a>
+                <a href={"https://app-taskboard-images.s3.amazonaws.com/"+data.value}>{data.value}</a>
       
               }
               </>
