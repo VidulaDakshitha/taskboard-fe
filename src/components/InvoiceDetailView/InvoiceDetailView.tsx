@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Invoice } from '../../services/InvoiceManagement.service';
 import { format } from 'date-fns';
-import { BsDownload, BsPrinter, BsShare, BsThreeDotsVertical, BsPencil, BsTrash, BsCheck2, BsX } from 'react-icons/bs';
+import { BsDownload, BsPrinter, BsShare, BsThreeDotsVertical, BsPencil, BsTrash, BsCheck2, BsX, BsEye } from 'react-icons/bs';
+import { generateInvoicePDF } from '../../utils/invoicePdfGenerator';
+import InvoicePDFPreview from '../InvoicePDFPreview/InvoicePDFPreview';
+import toast from 'react-hot-toast';
 import './InvoiceDetailView.scss';
 
 interface InvoiceDetailViewProps {
@@ -17,6 +20,8 @@ const InvoiceDetailView: React.FC<InvoiceDetailViewProps> = ({
   onClose,
   onStatusChange,
 }) => {
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [showPDFPreview, setShowPDFPreview] = useState(false);
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'paid':
@@ -59,6 +64,25 @@ const InvoiceDetailView: React.FC<InvoiceDetailViewProps> = ({
   const taxAmount = parseFloat(calculateTax(invoice.amount, 0)); // Assuming 0% tax for now
   const total = subtotal + taxAmount;
 
+  const handleDownloadPDF = async () => {
+    setIsDownloading(true);
+    toast.loading('Generating PDF...', { id: 'pdf-generate' });
+    
+    try {
+      const success = await generateInvoicePDF(invoice);
+      if (success) {
+        toast.success('PDF downloaded successfully!', { id: 'pdf-generate' });
+      } else {
+        toast.error('Failed to generate PDF. Please try again.', { id: 'pdf-generate' });
+      }
+    } catch (error) {
+      console.error('Error downloading PDF:', error);
+      toast.error('Failed to generate PDF. Please try again.', { id: 'pdf-generate' });
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   return (
     <div className="invoice-detail-view">
       {/* Header */}
@@ -80,11 +104,18 @@ const InvoiceDetailView: React.FC<InvoiceDetailViewProps> = ({
         </div>
         
         <div className="header-actions">
-          <button className="action-btn secondary" onClick={() => window.print()}>
-            <BsPrinter /> Print
+          <button className="action-btn secondary" onClick={() => setShowPDFPreview(true)}>
+            <BsEye /> Preview
           </button>
-          <button className="action-btn secondary">
-            <BsDownload /> Download
+          {/* <button className="action-btn secondary" onClick={() => window.print()}>
+            <BsPrinter /> Print
+          </button> */}
+          <button 
+            className="action-btn secondary" 
+            onClick={handleDownloadPDF}
+            disabled={isDownloading}
+          >
+            <BsDownload /> {isDownloading ? 'Generating...' : 'Download'}
           </button>
           <button className="action-btn secondary">
             <BsShare /> Share
@@ -247,6 +278,13 @@ const InvoiceDetailView: React.FC<InvoiceDetailViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* PDF Preview Modal */}
+      <InvoicePDFPreview
+        invoice={invoice}
+        isOpen={showPDFPreview}
+        onClose={() => setShowPDFPreview(false)}
+      />
     </div>
   );
 };

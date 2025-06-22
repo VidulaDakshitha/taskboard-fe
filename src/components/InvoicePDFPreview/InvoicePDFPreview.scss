@@ -1,0 +1,145 @@
+.pdf-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pdf-preview-modal {
+  background: white;
+  border-radius: 12px;
+  width: 90vw;
+  height: 90vh;
+  max-width: 1200px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pdf-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E9ECEF;
+  background: #F8F9FA;
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #5E5873;
+      margin: 0;
+    }
+
+    .invoice-number {
+      background: #688DD7;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.download {
+      background: #28C76F;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background: #22A65C;
+      }
+
+      &:disabled {
+        background: #ADB8CC;
+        cursor: not-allowed;
+      }
+    }
+
+    &.close {
+      background: #EA5455;
+      color: white;
+      padding: 8px 12px;
+
+      &:hover {
+        background: #D63031;
+      }
+    }
+  }
+}
+
+.pdf-preview-content {
+  flex: 1;
+  display: flex;
+  background: #F8F9FA;
+  padding: 20px;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .pdf-preview-overlay {
+    padding: 10px;
+  }
+
+  .pdf-preview-modal {
+    width: 95vw;
+    height: 95vh;
+  }
+
+  .pdf-preview-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+
+    .header-title {
+      justify-content: center;
+      text-align: center;
+
+      h3 {
+        font-size: 16px;
+      }
+    }
+
+    .header-actions {
+      justify-content: center;
+    }
+  }
+
+  .pdf-preview-content {
+    padding: 15px;
+  }
+} 

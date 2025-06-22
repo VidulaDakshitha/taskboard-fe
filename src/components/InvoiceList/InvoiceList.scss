@@ -1,0 +1,48 @@
+.invoice-list {
+  .view-btn {
+    background: #688DD7;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &:hover {
+      background: #5A7BC7;
+    }
+
+    &:disabled {
+      background: #ADB8CC;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    &.download-btn {
+      background: #28C76F;
+      padding: 6px 8px;
+      font-size: 14px;
+
+      &:hover {
+        background: #22A65C;
+      }
+
+      &:disabled {
+        background: #ADB8CC;
+      }
+    }
+  }
+
+  .d-flex {
+    display: flex;
+    
+    &.gap-2 {
+      gap: 8px;
+    }
+  }
+} 

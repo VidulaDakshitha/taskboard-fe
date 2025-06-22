@@ -2,6 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Table } from '../Table/Table';
 import { Invoice } from '../../services/InvoiceManagement.service';
 import { format } from 'date-fns';
+import { BsDownload } from 'react-icons/bs';
+import { generateInvoicePDF } from '../../utils/invoicePdfGenerator';
+import toast from 'react-hot-toast';
+import './InvoiceList.scss';
 
 interface InvoiceListProps {
   invoices: Invoice[];
@@ -16,6 +20,26 @@ const InvoiceList: React.FC<InvoiceListProps> = ({
   onEditInvoice,
   onStatusChange,
 }) => {
+  const [downloadingInvoices, setDownloadingInvoices] = useState<number[]>([]);
+
+  const handleDownloadPDF = async (invoice: Invoice) => {
+    setDownloadingInvoices(prev => [...prev, invoice.id]);
+    toast.loading('Generating PDF...', { id: `pdf-${invoice.id}` });
+    
+    try {
+      const success = await generateInvoicePDF(invoice);
+      if (success) {
+        toast.success('PDF downloaded successfully!', { id: `pdf-${invoice.id}` });
+      } else {
+        toast.error('Failed to generate PDF', { id: `pdf-${invoice.id}` });
+      }
+    } catch (error) {
+      console.error('Error downloading PDF:', error);
+      toast.error('Failed to generate PDF', { id: `pdf-${invoice.id}` });
+    } finally {
+      setDownloadingInvoices(prev => prev.filter(id => id !== invoice.id));
+    }
+  };
   const headers = [
     'Invoice Number',
     'Vendor',
