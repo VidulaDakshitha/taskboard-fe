@@ -26,6 +26,10 @@ import { ViewCompany } from './pages/Company/ViewCompany/ViewCompany';
 import { ApplicationManagement } from './pages/ApplicationManagement/ApplicationManagement';
 import { RoleManagement } from './pages/RoleManagement/RoleManagement';
 import { RolePermissions } from './pages/RoleManagement/RolePermissions/RolePermissions';
+import InvoiceManagement from './pages/InvoiceManagement/InvoiceManagement';
+import InvoiceDetailPage from './pages/InvoiceManagement/InvoiceDetailPage/InvoiceDetailPage';
+import VendorManagement from './pages/VendorManagement/VendorManagement';
+import VendorDetailPage from './pages/VendorManagement/VendorDetailPage/VendorDetailPage';
 
 
 type ProtectedRouteProps = {
@@ -295,6 +299,42 @@ function App() {
               </ProtectedRoute>
             }
           />    
+
+<Route
+  path="/invoice-management"
+  element={
+    <ProtectedRoute>
+      <InvoiceManagement />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/invoice-management/:id"
+  element={
+    <ProtectedRoute>
+      <InvoiceDetailPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/vendor-management"
+  element={
+    <ProtectedRoute>
+      <VendorManagement />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/vendor-management/:id"
+  element={
+    <ProtectedRoute>
+      <VendorDetailPage />
+    </ProtectedRoute>
+  }
+/>
     
     </Routes>
     </DataProvider>

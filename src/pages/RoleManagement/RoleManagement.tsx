@@ -60,7 +60,7 @@ export const RoleManagement = () => {
 
     const GetPermissions = async () => {
         try {
-            const response = await fetch(`http://taskboard-be-dev.us-east-1.elasticbeanstalk.com/api/v1/permissions/?app_code=${selectedApp}`, {
+            const response = await fetch(`https://prod.api.thetaskboard.com/api/v1/permissions/?app_code=${selectedApp}`, {
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('access_token')}`
                 }
@@ -207,8 +207,8 @@ export const RoleManagement = () => {
                 <p className="breadcrumb ps-2">Role Management</p>
             </div>
 
-            <div className='pb-4 pt-4 d-flex justify-content-between align-items-center'>
-                <div className="d-flex align-items-center">
+            <div className='pb-4 pt-4 d-flex justify-content-end align-items-center'>
+            {/*     <div className="d-flex align-items-center">
                     <label className="me-2">Application:</label>
                     <select 
                         className="form-select" 
@@ -222,7 +222,7 @@ export const RoleManagement = () => {
                             </option>
                         ))}
                     </select>
-                </div>
+                </div> */}
                 <div>
                     <button type="button" className="register-modal-btn" onClick={toggleModal}>
                         <span className='pe-2'><img src={registerbtn} alt="register" /></span>

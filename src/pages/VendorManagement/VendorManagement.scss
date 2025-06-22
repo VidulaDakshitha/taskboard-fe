@@ -1,0 +1,191 @@
+.vendor-management {
+  padding: 24px;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+      color: var(--1-theme-color-heading-display-text, #5E5873);
+      font-family: 'Montserrat';
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .new-vendor-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background-color: #688DD7;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-family: 'Montserrat';
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #5A7BC7;
+      }
+
+      svg {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .error-alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #FEE2E2;
+    border: 1px solid #FCA5A5;
+    border-radius: 6px;
+    margin-bottom: 24px;
+
+    span {
+      color: #EA5455;
+      font-family: 'Montserrat';
+      font-size: 12px;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: #EA5455;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0 4px;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .content-wrapper {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      padding: 48px;
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #F3F2F7;
+        border-top-color: #688DD7;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+    }
+  }
+
+  // Filter Section Styles (following checklist pattern)
+  .filter-box {
+    border-radius: 10px;
+    border: 1px solid #F4F4F4;
+    background: #FFF;
+    padding: 10px;
+  }
+
+  .filter-select {
+    border-radius: 9.454px;
+    border: 0.945px solid #F4F4F4;
+    background: var(--white-white, #FFF);
+    display: flex;
+    width: 100%;
+    height: 38.763px;
+    padding: 9px 18.909px 9px 20px;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+
+    color: var(--gray-blue-grey-blue-80, #ADB8CC);
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: 'Montserrat';
+    font-size: 11.345px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18.909px;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .filter-label {
+    color: #5E5873;
+    font-family: 'Montserrat';
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .create-checklist-btn {
+    display: inline-flex;
+    height: 38px;
+    padding: 3px 15px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+
+    border-radius: 5px;
+    background: #688DD7;
+
+    color: #FFF;
+    text-align: center;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Montserrat;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 30px;
+    border: none;
+  }
+
+  .filter-margin {
+    border-top: 1px solid #F4F4F4;
+    padding-top: 5px;
+  }
+
+  .apply-btn {
+    display: inline-flex;
+    padding: 3px 15px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border-radius: 5px;
+    background: #6E6B7B;
+
+    color: #FFF;
+    text-align: center;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: 'Montserrat';
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 30px;
+    border: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+} 

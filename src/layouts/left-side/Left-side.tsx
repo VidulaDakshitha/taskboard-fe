@@ -21,6 +21,8 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
   console.log("ffffffffffffffffffffffff",type)
   // States to handle the visibility of dropdown menus
   const [isManagementDropdownVisible, setManagementDropdownVisible] = useState(false);
+  const [isTaskboardDropdownVisible, setTaskboardDropdownVisible] = useState(false);
+  const [isLedgerboardDropdownVisible, setLedgerboardDropdownVisible] = useState(false);
   const [isSettingsDropdownVisible, setSettingsDropdownVisible] = useState(false);
   const path = window.location.pathname;
 
@@ -28,6 +30,13 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
     setManagementDropdownVisible(!isManagementDropdownVisible);
   };
 
+  const toggleTaskboardDropdown = () => {
+    setTaskboardDropdownVisible(!isTaskboardDropdownVisible);
+  };
+
+  const toggleLedgerboardDropdown = () => {
+    setLedgerboardDropdownVisible(!isLedgerboardDropdownVisible);
+  };
 
   const toggleSettingsDropdown = () => {
     setSettingsDropdownVisible(!isSettingsDropdownVisible);
@@ -62,6 +71,7 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
         </li>
 
         <div style={{background:"white"}}>
+        {/* Management Dropdown */}
         <li className="nav-item ">
           <div className="nav-links" onClick={toggleManagementDropdown}>
           <div>
@@ -75,53 +85,84 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
           </div>
           {isManagementDropdownVisible && (
             <ul className="dropdown ps-2">
-
-  {/* {(type == 'super') &&      <li className={`dropdown-item ${path === '/application-management' || path.includes('/create-template/') ||  path.includes('/view-template/')? 'active' : ''}`}>
-              <span><img className='pe-3' src={checklist} /></span>
+              {(type == 'super') && <li className={`dropdown-item ${path === '/application-management' || path.includes('/create-template/') ||  path.includes('/view-template/')? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
                 <Link to="/application-management" className="dropdown-nav-links">Applications</Link>
-              </li>}       */}
+              </li>}      
 
-              {type=='super' &&      <li className={`dropdown-item ${path === '/company'? 'active' : ''}`}>
-              <span><img className='pe-3' src={checklist} /></span>
+              {type=='super' && <li className={`dropdown-item ${path === '/company'? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
                 <Link to="/company" className="dropdown-nav-links">Company</Link>
               </li>}   
 
- {/*               {(type == 'admin' || type == 'super') && (
+              {(type == 'admin' || type == 'super') && (
                 <li className={`dropdown-item ${path === '/role-management' ? 'active' : ''}`}>
-                    <span><img className='pe-3' src={checklist} /></span>
-                    <Link to="/role-management" className="dropdown-nav-links">Role Management</Link>
+                  <span><img className='pe-3' src={checklist} /></span>
+                  <Link to="/role-management" className="dropdown-nav-links">Role Management</Link>
                 </li>
-              )}  */}
-
-              {(type=='admin' || type == 'super') &&      <li className={`dropdown-item ${path === '/template-management' || path.includes('/create-template/') ||  path.includes('/view-template/')? 'active' : ''}`}>
-              <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/template-management" className="dropdown-nav-links">Template Management</Link>
-              </li>}      
-
-
-
- 
-
-        {(type=='admin' || type == 'user' || type == 'super') &&      <li className={`dropdown-item ${path === '/checklist-management' || path=== '/checklist-management/create-checklist' ? 'active' : ''}`}>
-              <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/checklist-management" className="dropdown-nav-links">Checklist Management</Link>
-              </li>}
-             
-    
+              )}
             </ul>
           )}
         </li>
-        {/* More nav items */}
+
+        {/* Taskboard Dropdown */}
+        <li className="nav-item ">
+          <div className="nav-links" onClick={toggleTaskboardDropdown}>
+          <div>
+          <span><img className='pe-3' src={checklist} /></span>
+            <span className="link-text">Taskboard</span>
+            </div>
+            <div className='d-flex'>
+            <span  style={{display:"none"}}  className=" notification">1</span>
+            <span className="dropdown-arrow">{isTaskboardDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
+            </div>
+          </div>
+          {isTaskboardDropdownVisible && (
+            <ul className="dropdown ps-2">
+              {(type == 'admin' || type == 'super') && (
+                <li className={`dropdown-item ${path === '/template-management' ? 'active' : ''}`}>
+                  <span><img className='pe-3' src={checklist} /></span>
+                  <Link to="/template-management" className="dropdown-nav-links">Template Management</Link>
+                </li>
+              )}
+
+              {(type=='admin' || type == 'user' || type == 'super') && <li className={`dropdown-item ${path === '/checklist-management' || path=== '/checklist-management/create-checklist' ? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/checklist-management" className="dropdown-nav-links">Checklist Management</Link>
+              </li>}
+            </ul>
+          )}
+        </li>
+
+        {/* Ledgerboard Dropdown */}
+        <li className="nav-item ">
+          <div className="nav-links" onClick={toggleLedgerboardDropdown}>
+          <div>
+          <span><img className='pe-3' src={property} /></span>
+            <span className="link-text">Ledgerboard</span>
+            </div>
+            <div className='d-flex'>
+            <span  style={{display:"none"}}  className=" notification">1</span>
+            <span className="dropdown-arrow">{isLedgerboardDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
+            </div>
+          </div>
+          {isLedgerboardDropdownVisible && (
+            <ul className="dropdown ps-2">
+              <li className={`dropdown-item ${path === '/vendor-management' ? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/vendor-management" className="dropdown-nav-links">Vendor Management</Link>
+              </li>
+
+              <li className={`dropdown-item ${path === '/invoice-management' ? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/invoice-management" className="dropdown-nav-links">Invoice Management</Link>
+              </li>
+            </ul>
+          )}
+        </li>
+
+        {/* Settings Dropdown */}
         <li className="nav-item">
-          {/* <Link to="/settings" className="nav-links">
-          <span><img className='pe-3' src={settings} /></span>
-            <span className="link-text">Settings</span>
-            <span className="dropdown-arrow">{isSettingsDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
-
-          </Link> */}
-
-
-
 <div className="nav-links" onClick={toggleSettingsDropdown}>
           <div>
           <span><img className='pe-3' src={settings} /></span>
@@ -146,14 +187,9 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
               <span><img className='pe-3' src={password} /></span>
                 <Link to="/password-management" className="dropdown-nav-links">Password Management</Link>
               </li>
-
-             
             </ul>
           )}
-
-          
         </li>
-
 
         <li  className={`nav-item home p-1 ${path === '/support' ? 'active' : ''}`}>
           <Link to="/support" className="nav-links">

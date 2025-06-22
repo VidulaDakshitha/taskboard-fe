@@ -1,0 +1,119 @@
+.invoice-form {
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  .form-title {
+    color: var(--1-theme-color-heading-display-text, #5E5873);
+    font-family: 'Montserrat';
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+
+    .form-group {
+      &.full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        color: var(--1-theme-color-body-text, #6E6B7B);
+        font-family: 'Montserrat';
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #D8D6DE;
+        border-radius: 4px;
+        font-family: 'Montserrat';
+        font-size: 12px;
+        color: var(--1-theme-color-body-text, #6E6B7B);
+
+        &:focus {
+          outline: none;
+          border-color: #688DD7;
+        }
+
+        &.error {
+          border-color: #EA5455;
+        }
+      }
+
+      .amount-input {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .currency {
+          position: absolute;
+          left: 12px;
+          color: var(--1-theme-color-body-text, #6E6B7B);
+          font-family: 'Montserrat';
+          font-size: 12px;
+        }
+
+        input {
+          padding-left: 40px;
+        }
+      }
+
+      .error-message {
+        display: block;
+        color: #EA5455;
+        font-family: 'Montserrat';
+        font-size: 11px;
+        margin-top: 4px;
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: 'Montserrat';
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &.cancel-btn {
+        background-color: white;
+        border: 1px solid #D8D6DE;
+        color: var(--1-theme-color-body-text, #6E6B7B);
+
+        &:hover {
+          background-color: #F8F8F8;
+        }
+      }
+
+      &.submit-btn {
+        background-color: #688DD7;
+        border: none;
+        color: white;
+
+        &:hover {
+          background-color: #5A7BC7;
+        }
+      }
+    }
+  }
+} 
