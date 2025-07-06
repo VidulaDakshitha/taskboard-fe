@@ -1,0 +1,242 @@
+@import '../../../ChecklistManagement/CreateChecklist/CreateChecklist.scss';
+
+.field-header {
+  font-family: 'Montserrat';
+  font-size: 16px;
+  font-weight: 600;
+  color: #688DD7;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #F4F4F4;
+  padding-bottom: 8px;
+}
+
+.template-content {
+  background: #FFF;
+  border-radius: 10px;
+  border: 1px solid #F4F4F4;
+  padding: 20px;
+  box-shadow: 0px 10px 30px 0px rgba(136, 51, 255, 0.15);
+}
+
+.checklist-labels {
+  color: #6B7A99;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: 'Montserrat';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 17px;
+  margin: 0;
+}
+
+.checklist-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  font-family: 'Montserrat';
+  font-size: 13px;
+  font-weight: 400;
+  color: #6B7A99;
+  
+  &:focus {
+    outline: none;
+    border-color: #688DD7;
+    box-shadow: 0 0 0 2px rgba(104, 141, 215, 0.1);
+  }
+
+  &::placeholder {
+    color: #ABAAAB;
+  }
+
+  &:disabled {
+    background-color: #F8F9FA;
+    color: #6C757D;
+  }
+}
+
+.checklist-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  font-family: 'Montserrat';
+  font-size: 13px;
+  font-weight: 400;
+  color: #6B7A99;
+  background: white;
+  
+  &:focus {
+    outline: none;
+    border-color: #688DD7;
+    box-shadow: 0 0 0 2px rgba(104, 141, 215, 0.1);
+  }
+}
+
+.toggle-background {
+  background: #F8F9FA;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.active-txt {
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 500;
+  color: #6B7A99;
+  margin-right: 10px;
+  margin-bottom: 0;
+}
+
+.active-user {
+  background-color: #688DD7 !important;
+  border-color: #688DD7 !important;
+  
+  &:checked {
+    background-color: #688DD7 !important;
+    border-color: #688DD7 !important;
+  }
+  
+  &:focus {
+    box-shadow: 0 0 0 0.25rem rgba(104, 141, 215, 0.25) !important;
+  }
+}
+
+.create-action-btn {
+  display: flex;
+  align-items: center;
+  background: #28a745;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #218838;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.discard-btn {
+  background: #dc3545;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #c82333;
+  }
+}
+
+.submit-button {
+  background: #688DD7;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #5a7bc4;
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.breadcrumb {
+  color: #6B7A99;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: 'Montserrat';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 17px;
+  margin: 0;
+  cursor: pointer;
+  
+  &:hover {
+    color: #688DD7;
+  }
+}
+
+.delete-confirmation {
+  color: #6B7A99;
+  font-family: 'Montserrat';
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.delete-btn-confirm {
+  background: #dc3545;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #c82333;
+  }
+}
+
+.no-btn-confirm {
+  background: #6c757d;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #5a6268;
+  }
+}
+
+@media (max-width: 768px) {
+  .template-content {
+    padding: 15px;
+    margin: 10px 0;
+  }
+  
+  .field-header {
+    font-size: 14px;
+  }
+  
+  .create-action-btn,
+  .discard-btn {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+} 

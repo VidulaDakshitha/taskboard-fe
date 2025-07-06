@@ -27,9 +27,12 @@ import { ApplicationManagement } from './pages/ApplicationManagement/Application
 import { RoleManagement } from './pages/RoleManagement/RoleManagement';
 import { RolePermissions } from './pages/RoleManagement/RolePermissions/RolePermissions';
 import InvoiceManagement from './pages/InvoiceManagement/InvoiceManagement';
+import InvoiceTemplateManagement from './pages/InvoiceManagement/InvoiceTemplateManagement/InvoiceTemplateManagement';
+import CreateInvoiceTemplate from './pages/InvoiceManagement/InvoiceTemplateManagement/CreateInvoiceTemplate/CreateInvoiceTemplate';
 import InvoiceDetailPage from './pages/InvoiceManagement/InvoiceDetailPage/InvoiceDetailPage';
 import VendorManagement from './pages/VendorManagement/VendorManagement';
 import VendorDetailPage from './pages/VendorManagement/VendorDetailPage/VendorDetailPage';
+import VendorTemplateManagement from './pages/VendorManagement/VendorTemplateManagement/VendorTemplateManagement';
 
 
 type ProtectedRouteProps = {
@@ -116,12 +119,36 @@ function App() {
 
  
 <Route
-            path="/template-management"
+            path="/checklist-template-management"
             element={
               <ProtectedRoute>
               
 
                 <TemplateManagement />
+           
+              </ProtectedRoute>
+            }
+          />
+
+<Route
+            path="/template-management"
+            element={
+              <ProtectedRoute>
+              
+
+                <InvoiceTemplateManagement />
+           
+              </ProtectedRoute>
+            }
+          />
+
+<Route
+            path="/create-invoice-template"
+            element={
+              <ProtectedRoute>
+              
+
+                <CreateInvoiceTemplate />
            
               </ProtectedRoute>
             }
@@ -314,6 +341,15 @@ function App() {
   element={
     <ProtectedRoute>
       <InvoiceDetailPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/vendor-template-management"
+  element={
+    <ProtectedRoute>
+      <VendorTemplateManagement />
     </ProtectedRoute>
   }
 />

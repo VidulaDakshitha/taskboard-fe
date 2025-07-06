@@ -21,8 +21,8 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
   console.log("ffffffffffffffffffffffff",type)
   // States to handle the visibility of dropdown menus
   const [isManagementDropdownVisible, setManagementDropdownVisible] = useState(false);
-  const [isTaskboardDropdownVisible, setTaskboardDropdownVisible] = useState(false);
-  const [isLedgerboardDropdownVisible, setLedgerboardDropdownVisible] = useState(false);
+  const [isInvoiceManagementDropdownVisible, setInvoiceManagementDropdownVisible] = useState(false);
+  const [isVendorManagementDropdownVisible, setVendorManagementDropdownVisible] = useState(false);
   const [isSettingsDropdownVisible, setSettingsDropdownVisible] = useState(false);
   const path = window.location.pathname;
 
@@ -30,12 +30,12 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
     setManagementDropdownVisible(!isManagementDropdownVisible);
   };
 
-  const toggleTaskboardDropdown = () => {
-    setTaskboardDropdownVisible(!isTaskboardDropdownVisible);
+  const toggleInvoiceManagementDropdown = () => {
+    setInvoiceManagementDropdownVisible(!isInvoiceManagementDropdownVisible);
   };
 
-  const toggleLedgerboardDropdown = () => {
-    setLedgerboardDropdownVisible(!isLedgerboardDropdownVisible);
+  const toggleVendorManagementDropdown = () => {
+    setVendorManagementDropdownVisible(!isVendorManagementDropdownVisible);
   };
 
   const toggleSettingsDropdown = () => {
@@ -105,57 +105,91 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
           )}
         </li>
 
-        {/* Taskboard Dropdown */}
-        <li className="nav-item ">
-          <div className="nav-links" onClick={toggleTaskboardDropdown}>
-          <div>
-          <span><img className='pe-3' src={checklist} /></span>
-            <span className="link-text">Taskboard</span>
+        {/* Taskboard Non-selectable Menu Item */}
+        <li className={`nav-item home p-1`}>
+          <div className="nav-links" style={{cursor: 'default'}}>
+            <div>
+              <span className="link-text">Taskboard</span>
             </div>
-            <div className='d-flex'>
-            <span  style={{display:"none"}}  className=" notification">1</span>
-            <span className="dropdown-arrow">{isTaskboardDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
-            </div>
+            <span style={{display:"none"}} className=" notification">3</span>
           </div>
-          {isTaskboardDropdownVisible && (
-            <ul className="dropdown ps-2">
-              {(type == 'admin' || type == 'super') && (
-                <li className={`dropdown-item ${path === '/template-management' ? 'active' : ''}`}>
-                  <span><img className='pe-3' src={checklist} /></span>
-                  <Link to="/template-management" className="dropdown-nav-links">Template Management</Link>
-                </li>
-              )}
-
-              {(type=='admin' || type == 'user' || type == 'super') && <li className={`dropdown-item ${path === '/checklist-management' || path=== '/checklist-management/create-checklist' ? 'active' : ''}`}>
-                <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/checklist-management" className="dropdown-nav-links">Checklist Management</Link>
-              </li>}
-            </ul>
-          )}
         </li>
 
-        {/* Ledgerboard Dropdown */}
+        {/* Template Management - Under Taskboard */}
+        {(type == 'admin' || type == 'super') && (
+          <li className={`dropdown-item ${path === '/checklist-template-management' ? 'active' : ''}`} style={{paddingLeft: '2rem'}}>
+            <span><img className='pe-3' src={checklist} /></span>
+            <Link to="/checklist-template-management" className="dropdown-nav-links">Template Management</Link>
+          </li>
+        )}
+
+        {/* Checklist Management - Under Taskboard */}
+        {(type=='admin' || type == 'user' || type == 'super') && (
+          <li className={`dropdown-item ${path === '/checklist-management' || path=== '/checklist-management/create-checklist' ? 'active' : ''}`} style={{paddingLeft: '2rem'}}>
+            <span><img className='pe-3' src={checklist} /></span>
+            <Link to="/checklist-management" className="dropdown-nav-links">Checklist Management</Link>
+          </li>
+        )}
+
+        {/* Ledgerboard Non-selectable Menu Item */}
+        <li className={`nav-item home p-1`}>
+          <div className="nav-links" style={{cursor: 'default'}}>
+            <div>
+              <span className="link-text">Ledgerboard</span>
+            </div>
+            <span style={{display:"none"}} className=" notification">3</span>
+          </div>
+        </li>
+
+        {/* Invoice Management Dropdown */}
         <li className="nav-item ">
-          <div className="nav-links" onClick={toggleLedgerboardDropdown}>
+          <div className="nav-links" onClick={toggleInvoiceManagementDropdown}>
           <div>
-          <span><img className='pe-3' src={property} /></span>
-            <span className="link-text">Ledgerboard</span>
+          <span><img className='pe-3' src={checklist} /></span>
+            <span className="link-text">Invoice Management</span>
             </div>
             <div className='d-flex'>
             <span  style={{display:"none"}}  className=" notification">1</span>
-            <span className="dropdown-arrow">{isLedgerboardDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
+            <span className="dropdown-arrow">{isInvoiceManagementDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
             </div>
           </div>
-          {isLedgerboardDropdownVisible && (
+          {isInvoiceManagementDropdownVisible && (
             <ul className="dropdown ps-2">
-              <li className={`dropdown-item ${path === '/vendor-management' ? 'active' : ''}`}>
+              <li className={`dropdown-item ${path === '/template-management' ? 'active' : ''}`}>
                 <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/vendor-management" className="dropdown-nav-links">Vendor Management</Link>
+                <Link to="/template-management" className="dropdown-nav-links">Invoice Template</Link>
               </li>
 
               <li className={`dropdown-item ${path === '/invoice-management' ? 'active' : ''}`}>
                 <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/invoice-management" className="dropdown-nav-links">Invoice Management</Link>
+                <Link to="/invoice-management" className="dropdown-nav-links">Invoices</Link>
+              </li>
+            </ul>
+          )}
+        </li>
+
+        {/* Vendor Management Dropdown */}
+        <li className="nav-item ">
+          <div className="nav-links" onClick={toggleVendorManagementDropdown}>
+          <div>
+          <span><img className='pe-3' src={checklist} /></span>
+            <span className="link-text">Vendor Management</span>
+            </div>
+            <div className='d-flex'>
+            <span  style={{display:"none"}}  className=" notification">1</span>
+            <span className="dropdown-arrow">{isVendorManagementDropdownVisible ? <img className='ps-2' src={dropdownup} /> : <img className='ps-2' src={dropdowndown} />}</span>
+            </div>
+          </div>
+          {isVendorManagementDropdownVisible && (
+            <ul className="dropdown ps-2">
+              <li className={`dropdown-item ${path === '/vendor-template-management' ? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/vendor-template-management" className="dropdown-nav-links">Vendor Template</Link>
+              </li>
+
+              <li className={`dropdown-item ${path === '/vendor-management' ? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/vendor-management" className="dropdown-nav-links">Vendors</Link>
               </li>
             </ul>
           )}
