@@ -33,23 +33,24 @@ export const VendorList: React.FC<VendorListProps> = ({ vendors, onView, onEdit 
   const formatData = (vendors: Vendor[]) => {
     return vendors.map(vendor => ({
       id: vendor.id,
-      property: vendor.property_name,
+      property: (
+        <span 
+          className="clickable-property"
+          onClick={() => onView(vendor)}
+        >
+          {vendor.property_name}
+        </span>
+      ),
       name: vendor.name,
       company_name: vendor.company_name,
       contact_person: vendor.contact_person || 'N/A',
       email: vendor.email,
       phone: vendor.phone,
       status: vendor.status,
-      invoices_count: vendor.invoices_count,
-      total_outstanding: `$${vendor.total_outstanding.toFixed(2)}`,
+      invoices_count: vendor.invoices_count || 0,
+      total_outstanding: `$${(vendor.total_outstanding || 0).toFixed(2)}`,
       actions: (
         <div className="d-flex gap-2">
-          <button
-            className="view-btn"
-            onClick={() => onView(vendor)}
-          >
-            View
-          </button>
           <button
             className="view-btn"
             onClick={() => onEdit(vendor)}

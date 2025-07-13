@@ -1,4 +1,14 @@
 .vendor-list {
+  .clickable-property {
+    color: #688DD7;
+    cursor: pointer;
+    text-decoration: underline;
+    
+    &:hover {
+      color: #5A7BC7;
+    }
+  }
+
   .view-btn {
     background: #688DD7;
     color: white;

@@ -155,9 +155,9 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
           </div>
           {isInvoiceManagementDropdownVisible && (
             <ul className="dropdown ps-2">
-              <li className={`dropdown-item ${path === '/template-management' ? 'active' : ''}`}>
+              <li className={`dropdown-item ${path === '/invoice-template-management' ? 'active' : ''}`}>
                 <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/template-management" className="dropdown-nav-links">Invoice Template</Link>
+                <Link to="/invoice-template-management" className="dropdown-nav-links">Invoice Template</Link>
               </li>
 
               <li className={`dropdown-item ${path === '/invoice-management' ? 'active' : ''}`}>

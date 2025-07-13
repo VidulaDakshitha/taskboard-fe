@@ -38,7 +38,9 @@ const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, on
         {
           id: 1,
           invoice_number: 'INV-2024-001',
+          vendor: vendor.id,
           vendor_name: vendor.name,
+          property: vendor.property,
           property_name: vendor.property_name,
           amount: '2500.00',
           currency: 'USD',
@@ -47,12 +49,15 @@ const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, on
           status: 'open',
           created_on: '2024-12-01T00:00:00Z',
           description: 'Monthly maintenance services',
-          days_overdue: 0
+          days_overdue: 0,
+          is_overdue: false
         },
         {
           id: 2,
           invoice_number: 'INV-2024-002',
+          vendor: vendor.id,
           vendor_name: vendor.name,
+          property: vendor.property,
           property_name: vendor.property_name,
           amount: '1800.00',
           currency: 'USD',
@@ -61,12 +66,15 @@ const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, on
           status: 'overdue',
           created_on: '2024-11-15T00:00:00Z',
           description: 'Plumbing repair services',
-          days_overdue: 15
+          days_overdue: 15,
+          is_overdue: true
         },
         {
           id: 3,
           invoice_number: 'INV-2024-003',
+          vendor: vendor.id,
           vendor_name: vendor.name,
+          property: vendor.property,
           property_name: vendor.property_name,
           amount: '3200.00',
           currency: 'USD',
@@ -75,7 +83,8 @@ const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, on
           status: 'paid',
           created_on: '2024-10-01T00:00:00Z',
           description: 'HVAC system upgrade',
-          days_overdue: 0
+          days_overdue: 0,
+          is_overdue: false
         }
       ];
       

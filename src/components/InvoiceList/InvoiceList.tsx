@@ -66,6 +66,14 @@ const InvoiceList: React.FC<InvoiceListProps> = ({
     return invoices.map(invoice => ({
       ...invoice,
       description: invoice.description || 'N/A',
+      invoice_number: (
+        <span 
+          className="clickable-invoice-number"
+          onClick={() => onViewInvoice(invoice)}
+        >
+          {invoice.invoice_number}
+        </span>
+      ),
       formatted_amount: new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: invoice.currency,
@@ -75,15 +83,22 @@ const InvoiceList: React.FC<InvoiceListProps> = ({
         <div className="d-flex gap-2">
           <button
             className="view-btn"
-            onClick={() => onViewInvoice(invoice)}
-          >
-            View
-          </button>
-          <button
-            className="view-btn"
             onClick={() => onEditInvoice(invoice)}
           >
             Edit
+          </button>
+          <button
+            className="view-btn download-btn"
+            onClick={() => handleDownloadPDF(invoice)}
+            disabled={downloadingInvoices.includes(invoice.id)}
+          >
+            {downloadingInvoices.includes(invoice.id) ? (
+              'Downloading...'
+            ) : (
+              <>
+                <BsDownload /> PDF
+              </>
+            )}
           </button>
         </div>
       )

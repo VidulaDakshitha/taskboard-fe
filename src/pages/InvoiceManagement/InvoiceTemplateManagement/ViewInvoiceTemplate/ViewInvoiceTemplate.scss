@@ -1,0 +1,344 @@
+.template-view-btn {
+  border-radius: 5px;
+  background: #688DD7;
+  display: inline-flex;
+  height: 39px;
+  padding: 3px 15px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  border: none;
+  color: #FFF;
+  text-align: center;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: 'Montserrat';
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 30px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: #5A7BC7;
+  }
+}
+
+.template-header-bg {
+  background: #F6F6F6;
+  width: 100%;
+  height: 79px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.template-header-btn {
+  border-radius: 5px;
+  background: #688DD7;
+  display: inline-flex;
+  height: 39px;
+  padding: 3px 15px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: #FFF;
+  text-align: center;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: 'Montserrat';
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 30px;
+  border: none;
+  
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.template-details {
+  background: #FFF;
+  border-radius: 10px;
+  border: 1px solid #F4F4F4;
+  padding: 20px;
+  box-shadow: 0px 10px 30px 0px rgba(136, 51, 255, 0.15);
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.detail-label {
+  font-family: 'Montserrat';
+  font-size: 14px;
+  font-weight: 600;
+  color: #5D606E;
+  min-width: 120px;
+}
+
+.detail-value {
+  font-family: 'Montserrat';
+  font-size: 14px;
+  font-weight: 400;
+  color: #818183;
+  
+  &.status-active {
+    color: #28C76F;
+    font-weight: 500;
+  }
+  
+  &.status-inactive {
+    color: #EA5455;
+    font-weight: 500;
+  }
+}
+
+.fields-section {
+  background: #FFF;
+  border-radius: 10px;
+  border: 1px solid #F4F4F4;
+  padding: 20px;
+  box-shadow: 0px 10px 30px 0px rgba(136, 51, 255, 0.15);
+}
+
+.section-title {
+  font-family: 'Montserrat';
+  font-size: 16px;
+  font-weight: 600;
+  color: #688DD7;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #F4F4F4;
+}
+
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #F0F0F0;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.field-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.field-name {
+  font-family: 'Montserrat';
+  font-size: 14px;
+  font-weight: 600;
+  color: #5D606E;
+  margin-bottom: 4px;
+}
+
+.field-type {
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 500;
+  color: #688DD7;
+  margin-bottom: 4px;
+}
+
+.field-description {
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 400;
+  color: #818183;
+}
+
+.field-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.field-status {
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  
+  &.active {
+    background: rgba(40, 199, 111, 0.1);
+    color: #28C76F;
+  }
+  
+  &.inactive {
+    background: rgba(234, 84, 85, 0.1);
+    color: #EA5455;
+  }
+}
+
+.field-required {
+  font-family: 'Montserrat';
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  
+  &.required {
+    background: rgba(255, 159, 67, 0.1);
+    color: #FF9F43;
+  }
+  
+  &.optional {
+    background: rgba(113, 221, 55, 0.1);
+    color: #71DD37;
+  }
+}
+
+.field-options {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #F0F0F0;
+}
+
+.options-label {
+  font-family: 'Montserrat';
+  font-size: 12px;
+  font-weight: 600;
+  color: #5D606E;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.options-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option-item {
+  font-family: 'Montserrat';
+  font-size: 11px;
+  font-weight: 400;
+  color: #818183;
+  background: #F8F9FA;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #E0E0E0;
+}
+
+.action-buttons {
+  .btn-primary {
+    background: #688DD7;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-family: 'Montserrat';
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: #5A7BC7;
+    }
+  }
+
+  .btn-secondary {
+    background: #F8F9FA;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    color: #5D606E;
+    font-family: 'Montserrat';
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: #E0E0E0;
+    }
+  }
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #688DD7;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.error-message {
+  text-align: center;
+  color: #EA5455;
+  font-family: 'Montserrat';
+  font-size: 16px;
+  font-weight: 500;
+  padding: 40px;
+}
+
+.breadcrumb {
+  color: #6B7A99;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: 'Montserrat';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 17px;
+  margin: 0;
+  
+  &:hover {
+    color: #688DD7;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .field-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .field-details {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .template-details {
+    padding: 15px;
+  }
+
+  .fields-section {
+    padding: 15px;
+  }
+} 

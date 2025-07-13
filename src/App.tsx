@@ -33,6 +33,9 @@ import InvoiceDetailPage from './pages/InvoiceManagement/InvoiceDetailPage/Invoi
 import VendorManagement from './pages/VendorManagement/VendorManagement';
 import VendorDetailPage from './pages/VendorManagement/VendorDetailPage/VendorDetailPage';
 import VendorTemplateManagement from './pages/VendorManagement/VendorTemplateManagement/VendorTemplateManagement';
+import CreateVendorTemplate from './pages/VendorManagement/VendorTemplateManagement/CreateVendorTemplate/CreateVendorTemplate';
+import ViewVendorTemplate from './pages/VendorManagement/VendorTemplateManagement/ViewVendorTemplate/ViewVendorTemplate';
+import ViewInvoiceTemplate from './pages/InvoiceManagement/InvoiceTemplateManagement/ViewInvoiceTemplate/ViewInvoiceTemplate';
 
 
 type ProtectedRouteProps = {
@@ -355,6 +358,33 @@ function App() {
 />
 
 <Route
+  path="/create-vendor-template"
+  element={
+    <ProtectedRoute>
+      <CreateVendorTemplate />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/invoice-template-management"
+  element={
+    <ProtectedRoute>
+      <InvoiceTemplateManagement />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/create-invoice-template"
+  element={
+    <ProtectedRoute>
+      <CreateInvoiceTemplate />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
   path="/vendor-management"
   element={
     <ProtectedRoute>
@@ -368,6 +398,24 @@ function App() {
   element={
     <ProtectedRoute>
       <VendorDetailPage />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/vendor-template/:id"
+  element={
+    <ProtectedRoute>
+      <ViewVendorTemplate />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/invoice-template/:id"
+  element={
+    <ProtectedRoute>
+      <ViewInvoiceTemplate />
     </ProtectedRoute>
   }
 />

@@ -11,7 +11,11 @@ export interface Vendor {
   phone: string;
   address?: string;
   status: 'active' | 'inactive';
+  property: number;
   property_name: string;
+  vendor_template?: number;
+  vendor_template_name?: string;
+  custom_fields?: Record<string, any>;
   created_on?: string;
   updated_on?: string;
   invoices_count: number;
@@ -35,9 +39,12 @@ export interface CreateVendorPayload {
   phone: string;
   address: string;
   status: 'active' | 'inactive';
+  vendor_template?: number;
+  custom_fields?: Record<string, any>;
 }
 
 export interface UpdateVendorPayload {
+  property: number;
   name: string;
   company_name: string;
   contact_person: string;
@@ -45,39 +52,62 @@ export interface UpdateVendorPayload {
   phone: string;
   address: string;
   status: 'active' | 'inactive';
+  vendor_template?: number;
+  custom_fields?: Record<string, any>;
 }
 
 class VendorManagementService {
-  private baseUrl = 'ledger/vendors';
+  private baseURL = '/ledger/vendors';
 
   async getVendors(params: {
-    property_id: number;
+    property_id?: number;
     status?: string;
     page?: number;
     limit?: number;
   }): Promise<VendorResponse> {
-    const queryParams = new URLSearchParams();
-    Object.entries(params).forEach(([key, value]) => {
-      if (value !== undefined) {
-        queryParams.append(key, value.toString());
-      }
-    });
-    return await authorizedapiCall(`${this.baseUrl}/?${queryParams.toString()}`);
+    try {
+      const queryParams = new URLSearchParams();
+      if (params.property_id) queryParams.append('property_id', params.property_id.toString());
+      if (params.status) queryParams.append('status', params.status);
+      if (params.page) queryParams.append('page', params.page.toString());
+      if (params.limit) queryParams.append('limit', params.limit.toString());
+
+      const response = await authorizedapiCall(`${this.baseURL}/?${queryParams.toString()}`);
+      return response;
+    } catch (error) {
+      console.error('Error fetching vendors:', error);
+      throw error;
+    }
   }
 
   async getVendorById(id: number): Promise<Vendor> {
-    const response = await authorizedapiCall(`${this.baseUrl}/${id}/`);
-    return response.data;
+    try {
+      const response = await authorizedapiCall(`${this.baseURL}/${id}/`);
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching vendor:', error);
+      throw error;
+    }
   }
 
   async createVendor(payload: CreateVendorPayload): Promise<Vendor> {
-    const response = await authorizedapiCall(this.baseUrl, 'POST', payload);
-    return response.data;
+    try {
+      const response = await authorizedapiCall(`${this.baseURL}/`, 'POST', payload);
+      return response.data;
+    } catch (error) {
+      console.error('Error creating vendor:', error);
+      throw error;
+    }
   }
 
   async updateVendor(id: number, payload: UpdateVendorPayload): Promise<Vendor> {
-    const response = await authorizedapiCall(`${this.baseUrl}/${id}/`, 'PUT', payload);
-    return response.data;
+    try {
+      const response = await authorizedapiCall(`${this.baseURL}/${id}/`, 'PUT', payload);
+      return response.data;
+    } catch (error) {
+      console.error('Error updating vendor:', error);
+      throw error;
+    }
   }
 }
 

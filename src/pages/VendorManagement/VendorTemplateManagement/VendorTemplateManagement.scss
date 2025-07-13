@@ -119,17 +119,79 @@
     }
   }
 
-  .view-btn {
-    background-color: #007bff;
-    color: white;
+  .clickable-template-name {
+    color: #688DD7;
+    cursor: pointer;
+    text-decoration: underline;
+    
+    &:hover {
+      color: #5A7BC7;
+    }
+  }
+
+  .view-btn,
+  .edit-btn2 {
+    border-radius: 6px;
+    background-color: #688DD7;
     border: none;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
+    color: white;
+    text-align: center;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: 'Montserrat';
+    font-size: 8.611px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.246px;
+    padding: 5px 10px;
     cursor: pointer;
     
     &:hover {
-      background-color: #0056b3;
+      background-color: #5A7BC7;
+    }
+  }
+
+  .duplicate-btn {
+    border-radius: 6px;
+    background-color: white;
+    border: 1px solid #C9CD00;
+    color: #C9CD00;
+    text-align: center;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: 'Montserrat';
+    font-size: 8.611px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.246px;
+    padding: 5px 10px;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: #C9CD00;
+      color: white;
+    }
+  }
+
+  .delete-btn {
+    border-radius: 6px;
+    background-color: white;
+    border: 1px solid #EA5455;
+    color: #EA5455;
+    text-align: center;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: 'Montserrat';
+    font-size: 8.611px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.246px;
+    padding: 5px 10px;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: #EA5455;
+      color: white;
     }
   }
 }
