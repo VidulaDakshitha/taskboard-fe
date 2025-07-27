@@ -36,6 +36,7 @@ import VendorTemplateManagement from './pages/VendorManagement/VendorTemplateMan
 import CreateVendorTemplate from './pages/VendorManagement/VendorTemplateManagement/CreateVendorTemplate/CreateVendorTemplate';
 import ViewVendorTemplate from './pages/VendorManagement/VendorTemplateManagement/ViewVendorTemplate/ViewVendorTemplate';
 import ViewInvoiceTemplate from './pages/InvoiceManagement/InvoiceTemplateManagement/ViewInvoiceTemplate/ViewInvoiceTemplate';
+import LedgerDashboard from './pages/LedgerDashboard/LedgerDashboard';
 
 
 type ProtectedRouteProps = {
@@ -329,6 +330,15 @@ function App() {
               </ProtectedRoute>
             }
           />    
+
+<Route
+  path="/ledger-dashboard"
+  element={
+    <ProtectedRoute>
+      <LedgerDashboard />
+    </ProtectedRoute>
+  }
+/>
 
 <Route
   path="/invoice-management"

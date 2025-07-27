@@ -141,6 +141,12 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
           </div>
         </li>
 
+        {/* Dashboard - Under Ledgerboard */}
+        <li className={`dropdown-item ${path === '/ledger-dashboard' ? 'active' : ''}`} style={{paddingLeft: '2rem'}}>
+          <span><img className='pe-3' src={checklist} /></span>
+          <Link to="/ledger-dashboard" className="dropdown-nav-links">Dashboard</Link>
+        </li>
+
         {/* Invoice Management Dropdown */}
         <li className="nav-item ">
           <div className="nav-links" onClick={toggleInvoiceManagementDropdown}>
