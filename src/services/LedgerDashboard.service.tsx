@@ -101,6 +101,26 @@ export interface Property {
   name: string;
 }
 
+// Property Financial Summary Interface
+export interface PropertyFinancialSummary {
+  property_id: number;
+  property_name: string;
+  total_invoices: number;
+  total_amount: number;
+  outstanding_amount: number;
+  overdue_amount: number;
+  paid_amount: number;
+  overdue_count: number;
+  average_payment_days: number;
+  last_invoice_date?: string;
+}
+
+export interface PropertyFinancialResponse {
+  success: boolean;
+  data: PropertyFinancialSummary[];
+  status: number;
+}
+
 export interface Vendor {
   id: number;
   name: string;
@@ -209,6 +229,78 @@ export class LedgerDashboardService {
       return response;
     } catch (error) {
       console.error('Error fetching filters:', error);
+      throw error;
+    }
+  }
+
+  // Get property financial summary
+  static async getPropertyFinancialSummary(): Promise<PropertyFinancialResponse> {
+    try {
+      const response = await authorizedapiCall(`/ledger/dashboard/properties/`, 'GET');
+      return response;
+    } catch (error) {
+      console.error('Error fetching property financial summary:', error);
+      throw error;
+    }
+  }
+
+  // Export aging analysis
+  static async exportAgingAnalysis(propertyId: number, format: 'excel' | 'csv'): Promise<void> {
+    try {
+      const response = await authorizedapiCall(`/ledger/dashboard/export/aging/?property_id=${propertyId}&format=${format}`, 'GET');
+      
+      // Create and trigger download
+      const blob = new Blob([response], { 
+        type: format === 'excel' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv' 
+      });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `aging-analysis-${propertyId}.${format === 'excel' ? 'xlsx' : 'csv'}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error exporting aging analysis:', error);
+      throw error;
+    }
+  }
+
+  // Export invoices
+  static async exportInvoices(
+    propertyId: number, 
+    format: 'excel' | 'csv',
+    status: string = 'open,overdue',
+    vendorId?: number,
+    search?: string
+  ): Promise<void> {
+    try {
+      const params = new URLSearchParams({
+        property_id: propertyId.toString(),
+        format,
+        status
+      });
+      
+      if (vendorId) params.append('vendor_id', vendorId.toString());
+      if (search) params.append('search', search);
+
+      const response = await authorizedapiCall(`/ledger/dashboard/export/invoices/?${params}`, 'GET');
+      
+      // Create and trigger download
+      const blob = new Blob([response], { 
+        type: format === 'excel' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv' 
+      });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `invoices-${propertyId}.${format === 'excel' ? 'xlsx' : 'csv'}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error exporting invoices:', error);
       throw error;
     }
   }

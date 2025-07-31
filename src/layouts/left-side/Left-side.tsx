@@ -46,10 +46,10 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
     <nav className={`sidebar ${isOpen? 'sidebar-open' : ''}`}>
   
       <ul className="sidebar-nav">
-        <li  className={`nav-item home p-1 ${path === '/' ? 'active' : ''}`}>
+        <li  className={`nav-item home p-1 ${path === '/dashboard' ? 'active' : ''}`}>
           <Link to="/" className="nav-links">
             <div>
-            <span><img className='pe-3' src={path==="/"?homeIco2:homeIco} /></span>
+            <span><img className='pe-3' src={path==="/dashboard"?homeIco2:homeIco} /></span>
             <span className="link-text">Home</span>
             </div>
          
@@ -58,21 +58,11 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
           </Link>
         </li>
 
-        <li  className={`nav-item home p-1 ${path === '/dashboard' ? 'active' : ''}`}>
-          <Link to="/dashboard" className="nav-links">
-            <div>
-            {/* <span><img className='pe-3' src={path==="/dashboard"?homeIco2:homeIco} /></span> */}
-            <span className="link-text">Dashboard</span>
-            </div>
-         
-            <span style={{display:"none"}} className=" notification">3</span>
-            
-          </Link>
-        </li>
+     
 
         <div style={{background:"white"}}>
         {/* Management Dropdown */}
-        <li className="nav-item ">
+        {/* <li className="nav-item ">
           <div className="nav-links" onClick={toggleManagementDropdown}>
           <div>
           <span><img className='pe-3' src={userIco} /></span>
@@ -85,25 +75,11 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
           </div>
           {isManagementDropdownVisible && (
             <ul className="dropdown ps-2">
-              {(type == 'super') && <li className={`dropdown-item ${path === '/application-management' || path.includes('/create-template/') ||  path.includes('/view-template/')? 'active' : ''}`}>
-                <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/application-management" className="dropdown-nav-links">Applications</Link>
-              </li>}      
 
-              {type=='super' && <li className={`dropdown-item ${path === '/company'? 'active' : ''}`}>
-                <span><img className='pe-3' src={checklist} /></span>
-                <Link to="/company" className="dropdown-nav-links">Company</Link>
-              </li>}   
-
-              {(type == 'admin' || type == 'super') && (
-                <li className={`dropdown-item ${path === '/role-management' ? 'active' : ''}`}>
-                  <span><img className='pe-3' src={checklist} /></span>
-                  <Link to="/role-management" className="dropdown-nav-links">Role Management</Link>
-                </li>
-              )}
+      
             </ul>
           )}
-        </li>
+        </li> */}
 
         {/* Taskboard Non-selectable Menu Item */}
         <li className={`nav-item home p-1`}>
@@ -114,6 +90,12 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
             <span style={{display:"none"}} className=" notification">3</span>
           </div>
         </li>
+
+        <li className={`dropdown-item ${path === '/' ? 'active' : ''}`} style={{paddingLeft: '2rem'}}>
+          <span><img className='pe-3' src={checklist} /></span>
+          <Link to="/" className="dropdown-nav-links">Dashboard</Link>
+        </li>
+
 
         {/* Template Management - Under Taskboard */}
         {(type == 'admin' || type == 'super') && (
@@ -219,6 +201,13 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
                 <span><img className='pe-3' src={userIco3} /></span>
                 <Link to="/user-management" className="dropdown-nav-links">User Management</Link>
               </li>}
+              
+              {(type == 'admin' || type == 'super') && (
+                <li className={`dropdown-item ${path === '/role-management' ? 'active' : ''}`}>
+                  <span><img className='pe-3' src={checklist} /></span>
+                  <Link to="/role-management" className="dropdown-nav-links">Role Management</Link>
+                </li>
+              )}
       {type=='admin' &&       <li className={`dropdown-item ${path === '/property-management' ? 'active' : ''}`}>
               <span><img className='pe-3' src={property} /></span>
                 <Link to="/property-management" className="dropdown-nav-links">Property Management</Link>
@@ -227,6 +216,17 @@ const MenuBar = ({type,isOpen}:MenuProps) => {
               <span><img className='pe-3' src={password} /></span>
                 <Link to="/password-management" className="dropdown-nav-links">Password Management</Link>
               </li>
+                            {(type == 'super') && <li className={`dropdown-item ${path === '/application-management' || path.includes('/create-template/') ||  path.includes('/view-template/')? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/application-management" className="dropdown-nav-links">Applications</Link>
+              </li>}      
+
+              {type=='super' && <li className={`dropdown-item ${path === '/company'? 'active' : ''}`}>
+                <span><img className='pe-3' src={checklist} /></span>
+                <Link to="/company" className="dropdown-nav-links">Company</Link>
+              </li>}   
+
+
             </ul>
           )}
         </li>

@@ -6,7 +6,8 @@ import {
   TopVendor, 
   AgingAnalysis, 
   OpenInvoice, 
-  Property 
+  Property,
+  PropertyFinancialSummary
 } from '../../services/LedgerDashboard.service';
 import { GetAllPropertyApi } from '../../services/PropertyManagement.service';
 import StatusBadge from '../../components/StatusBadge/StatusBadge';
@@ -21,6 +22,7 @@ const LedgerDashboard: React.FC = () => {
   const [agingAnalysis, setAgingAnalysis] = useState<AgingAnalysis[]>([]);
   const [openInvoices, setOpenInvoices] = useState<OpenInvoice[]>([]);
   const [properties, setProperties] = useState<Property[]>([]);
+  const [propertyFinancialSummary, setPropertyFinancialSummary] = useState<PropertyFinancialSummary[]>([]);
   
   // State for filters and pagination
   const [selectedProperty, setSelectedProperty] = useState<number>(0);
@@ -33,6 +35,8 @@ const LedgerDashboard: React.FC = () => {
   // Loading states
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [exportingAging, setExportingAging] = useState(false);
+  const [exportingInvoices, setExportingInvoices] = useState(false);
 
   // Fetch properties from the proper endpoint
   const fetchProperties = async () => {
@@ -53,6 +57,59 @@ const LedgerDashboard: React.FC = () => {
     } catch (err) {
       console.error('Error fetching properties:', err);
     }
+  };
+
+  // Fetch property financial summary
+  const fetchPropertyFinancialSummary = async () => {
+    try {
+      const response = await LedgerDashboardService.getPropertyFinancialSummary();
+      if (response.success) {
+        setPropertyFinancialSummary(response.data);
+      }
+    } catch (err) {
+      console.error('Error fetching property financial summary:', err);
+    }
+  };
+
+  // Export aging analysis
+  const handleExportAging = async (format: 'excel' | 'csv') => {
+    if (selectedProperty === 0) return;
+    
+    try {
+      setExportingAging(true);
+      await LedgerDashboardService.exportAgingAnalysis(selectedProperty, format);
+    } catch (err) {
+      console.error('Error exporting aging analysis:', err);
+      alert('Failed to export aging analysis. Please try again.');
+    } finally {
+      setExportingAging(false);
+    }
+  };
+
+  // Export invoices
+  const handleExportInvoices = async (format: 'excel' | 'csv') => {
+    if (selectedProperty === 0) return;
+    
+    try {
+      setExportingInvoices(true);
+      await LedgerDashboardService.exportInvoices(
+        selectedProperty, 
+        format, 
+        statusFilter,
+        undefined, // vendorId
+        searchTerm
+      );
+    } catch (err) {
+      console.error('Error exporting invoices:', err);
+      alert('Failed to export invoices. Please try again.');
+    } finally {
+      setExportingInvoices(false);
+    }
+  };
+
+  // Get financial data for selected property
+  const getSelectedPropertyFinancialData = () => {
+    return propertyFinancialSummary.find(p => p.property_id === selectedProperty);
   };
 
   // Fetch all dashboard data
@@ -151,6 +208,20 @@ const LedgerDashboard: React.FC = () => {
       ]);
       
       setProperties([{ id: 1, name: "Demo Property" }]);
+      setPropertyFinancialSummary([
+        {
+          property_id: 1,
+          property_name: "Demo Property",
+          total_invoices: 45,
+          total_amount: 250000.00,
+          outstanding_amount: 125000.00,
+          overdue_amount: 35000.00,
+          paid_amount: 125000.00,
+          overdue_count: 8,
+          average_payment_days: 18.5,
+          last_invoice_date: "2025-01-10"
+        }
+      ]);
       if (selectedProperty === 0) {
         setSelectedProperty(1);
       }
@@ -161,9 +232,10 @@ const LedgerDashboard: React.FC = () => {
     }
   };
 
-  // Fetch properties on component mount
+  // Fetch properties and financial summary on component mount
   useEffect(() => {
     fetchProperties();
+    fetchPropertyFinancialSummary();
   }, []);
 
   // Fetch dashboard data when property or filters change
@@ -246,11 +318,15 @@ const LedgerDashboard: React.FC = () => {
               {selectedProperty === 0 && (
                 <option value={0}>Select Property...</option>
               )}
-              {properties.map(property => (
-                <option key={property.id} value={property.id}>
-                  {property.name}
-                </option>
-              ))}
+              {properties.map(property => {
+                const financialData = propertyFinancialSummary.find(p => p.property_id === property.id);
+                return (
+                  <option key={property.id} value={property.id}>
+                    {property.name}
+                    {financialData && ` (${formatCurrency(financialData.outstanding_amount)} outstanding)`}
+                  </option>
+                );
+              })}
             </select>
           </div>
         </div>
@@ -310,6 +386,51 @@ const LedgerDashboard: React.FC = () => {
         </div>
       )}
 
+      {/* Property Financial Summary */}
+      {propertyFinancialSummary.length > 0 && (
+        <div className="dashboard-card property-summary full-width">
+          <div className="card-header">
+            <h3>Property Financial Summary</h3>
+          </div>
+          <div className="card-content">
+            <div className="properties-financial-grid">
+              {propertyFinancialSummary.map((property) => (
+                <div key={property.property_id} className="property-financial-card">
+                  <div className="property-header">
+                    <h4>{property.property_name}</h4>
+                    {property.property_id === selectedProperty && (
+                      <span className="current-badge">Current</span>
+                    )}
+                  </div>
+                  <div className="financial-metrics">
+                    <div className="metric">
+                      <span className="label">Total Outstanding</span>
+                      <span className="value">{formatCurrency(property.outstanding_amount)}</span>
+                    </div>
+                    <div className="metric">
+                      <span className="label">Overdue Amount</span>
+                      <span className="value overdue">{formatCurrency(property.overdue_amount)}</span>
+                    </div>
+                    <div className="metric">
+                      <span className="label">Total Invoices</span>
+                      <span className="value">{property.total_invoices}</span>
+                    </div>
+                    <div className="metric">
+                      <span className="label">Overdue Count</span>
+                      <span className="value">{property.overdue_count}</span>
+                    </div>
+                    <div className="metric">
+                      <span className="label">Avg Payment Days</span>
+                      <span className="value">{property.average_payment_days.toFixed(1)} days</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Content Grid */}
       <div className="dashboard-grid">
         
@@ -317,6 +438,22 @@ const LedgerDashboard: React.FC = () => {
         <div className="dashboard-card aging-analysis">
           <div className="card-header">
             <h3>Aging Analysis</h3>
+            <div className="export-buttons">
+              <button 
+                className="btn btn-sm btn-outline-success" 
+                onClick={() => handleExportAging('excel')}
+                disabled={exportingAging || selectedProperty === 0}
+              >
+                {exportingAging ? '📤' : '📊'} Excel
+              </button>
+              <button 
+                className="btn btn-sm btn-outline-primary" 
+                onClick={() => handleExportAging('csv')}
+                disabled={exportingAging || selectedProperty === 0}
+              >
+                {exportingAging ? '📤' : '📄'} CSV
+              </button>
+            </div>
           </div>
           <div className="card-content">
             <div className="aging-chart">
@@ -428,6 +565,22 @@ const LedgerDashboard: React.FC = () => {
                 <option value="overdue">Overdue Only</option>
                 <option value="paid">Paid</option>
               </select>
+              <div className="export-buttons">
+                <button 
+                  className="btn btn-sm btn-outline-success" 
+                  onClick={() => handleExportInvoices('excel')}
+                  disabled={exportingInvoices || selectedProperty === 0}
+                >
+                  {exportingInvoices ? '📤' : '📊'} Excel
+                </button>
+                <button 
+                  className="btn btn-sm btn-outline-primary" 
+                  onClick={() => handleExportInvoices('csv')}
+                  disabled={exportingInvoices || selectedProperty === 0}
+                >
+                  {exportingInvoices ? '📤' : '📄'} CSV
+                </button>
+              </div>
             </div>
           </div>
           <div className="card-content">

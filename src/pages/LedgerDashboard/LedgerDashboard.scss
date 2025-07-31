@@ -172,6 +172,57 @@
           color: #2c3e50;
         }
 
+        .export-buttons {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+
+          .btn {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            white-space: nowrap;
+            border: 1px solid;
+
+            &:hover:not(:disabled) {
+              transform: translateY(-1px);
+              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            &:disabled {
+              opacity: 0.6;
+              cursor: not-allowed;
+            }
+
+            &.btn-outline-success {
+              border-color: #28a745;
+              color: #28a745;
+              background: white;
+
+              &:hover:not(:disabled) {
+                background-color: #28a745;
+                color: white;
+              }
+            }
+
+            &.btn-outline-primary {
+              border-color: #007bff;
+              color: #007bff;
+              background: white;
+
+              &:hover:not(:disabled) {
+                background-color: #007bff;
+                color: white;
+              }
+            }
+          }
+        }
+
         .invoice-filters {
           display: flex;
           gap: 1rem;
@@ -196,6 +247,57 @@
             border: 1px solid #dee2e6;
             padding: 0.4rem 0.75rem;
             font-size: 0.9rem;
+          }
+        }
+
+        .export-buttons {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+
+          .btn {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            white-space: nowrap;
+            border: 1px solid;
+
+            &:hover:not(:disabled) {
+              transform: translateY(-1px);
+              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            &:disabled {
+              opacity: 0.6;
+              cursor: not-allowed;
+            }
+
+            &.btn-outline-success {
+              border-color: #28a745;
+              color: #28a745;
+              background: white;
+
+              &:hover:not(:disabled) {
+                background-color: #28a745;
+                color: white;
+              }
+            }
+
+            &.btn-outline-primary {
+              border-color: #007bff;
+              color: #007bff;
+              background: white;
+
+              &:hover:not(:disabled) {
+                background-color: #007bff;
+                color: white;
+              }
+            }
           }
         }
       }
@@ -363,6 +465,80 @@
     }
   }
 
+  // Property Financial Summary
+  .property-summary {
+    .properties-financial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .property-financial-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid #e9ecef;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .property-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #dee2e6;
+
+        h4 {
+          margin: 0;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #2c3e50;
+        }
+
+        .current-badge {
+          background: #667eea;
+          color: white;
+          padding: 0.2rem 0.6rem;
+          border-radius: 12px;
+          font-size: 0.75rem;
+          font-weight: 600;
+        }
+      }
+
+      .financial-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+
+        .metric {
+          display: flex;
+          flex-direction: column;
+
+          .label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-bottom: 0.2rem;
+          }
+
+          .value {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+
+            &.overdue {
+              color: #dc3545;
+            }
+          }
+        }
+      }
+    }
+  }
+
   // Open Invoices Table
   .open-invoices {
     .invoices-table {
@@ -514,6 +690,11 @@
             width: 100%;
             min-width: auto;
           }
+
+          .export-buttons {
+            margin-top: 0.5rem;
+            justify-content: flex-start;
+          }
         }
       }
 
@@ -553,6 +734,18 @@
 
         .stat-content h3 {
           font-size: 1.25rem;
+        }
+      }
+    }
+
+    .property-summary {
+      .properties-financial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .property-financial-card {
+        .financial-metrics {
+          grid-template-columns: 1fr;
         }
       }
     }
