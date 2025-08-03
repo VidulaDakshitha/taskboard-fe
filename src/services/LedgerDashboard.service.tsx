@@ -8,8 +8,8 @@ export interface DashboardStats {
   overdue_invoices_count: number;
   pending_invoices: number;
   paid_invoices_today: number;
-  total_outstanding_amount: number;
-  paid_this_month: number;
+  total_outstanding_amount: string;
+  paid_this_month: string;
   overdue_percentage: number;
   average_payment_time: number;
 }
@@ -42,25 +42,32 @@ export interface TopVendor {
   last_invoice_date: string;
 }
 
+export interface VendorsResponse {
+  status: number;
+  message: string;
+  data: TopVendor[];
+  count: number;
+}
+
 // Aging Analysis Interface
 export interface AgingAnalysis {
   label: string;
   days_range: string;
   count: number;
-  amount: number;
+  amount: string;
   percentage: number;
 }
 
 // Dashboard Response Interface
 export interface DashboardResponse {
-  success: boolean;
+  status: number;
+  message: string;
   data: {
     stats: DashboardStats;
     recent_activities: RecentActivitiesResponse;
     top_vendors: TopVendor[];
     aging_analysis: AgingAnalysis[];
   };
-  status: number;
 }
 
 // Open Invoice Interface
@@ -83,7 +90,8 @@ export interface OpenInvoice {
 }
 
 export interface OpenInvoicesResponse {
-  success: boolean;
+  status: number;
+  message: string;
   data: {
     results: OpenInvoice[];
     count: number;
@@ -92,7 +100,6 @@ export interface OpenInvoicesResponse {
     current_page: number;
     total_pages: number;
   };
-  status: number;
 }
 
 // Filter Options Interfaces
@@ -105,20 +112,17 @@ export interface Property {
 export interface PropertyFinancialSummary {
   property_id: number;
   property_name: string;
+  vendor_count: number;
   total_invoices: number;
-  total_amount: number;
-  outstanding_amount: number;
-  overdue_amount: number;
-  paid_amount: number;
-  overdue_count: number;
-  average_payment_days: number;
-  last_invoice_date?: string;
+  total_outstanding: string;
+  overdue_amount: string;
 }
 
 export interface PropertyFinancialResponse {
-  success: boolean;
-  data: PropertyFinancialSummary[];
   status: number;
+  message: string;
+  data: PropertyFinancialSummary[];
+  count: number;
 }
 
 export interface Vendor {
@@ -185,12 +189,23 @@ export class LedgerDashboardService {
   }
 
   // Get recent activities
-  static async getRecentActivities(propertyId: number, limit: number = 10): Promise<{ success: boolean; data: RecentActivitiesResponse; status: number }> {
+  static async getRecentActivities(limit: number = 5): Promise<{ status: number; message: string; data: RecentActivitiesResponse }> {
     try {
-      const response = await authorizedapiCall(`/ledger/dashboard/activities/?property_id=${propertyId}&limit=${limit}`, 'GET');
+      const response = await authorizedapiCall(`/ledger/dashboard/activities/?limit=${limit}`, 'GET');
       return response;
     } catch (error) {
       console.error('Error fetching recent activities:', error);
+      throw error;
+    }
+  }
+
+  // Get vendors/companies
+  static async getVendors(propertyId: number, limit: number = 5): Promise<VendorsResponse> {
+    try {
+      const response = await authorizedapiCall(`/ledger/dashboard/widgets/vendors/?property_id=${propertyId}&limit=${limit}`, 'GET');
+      return response;
+    } catch (error) {
+      console.error('Error fetching vendors:', error);
       throw error;
     }
   }

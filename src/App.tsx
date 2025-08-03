@@ -434,7 +434,7 @@ function App() {
     </DataProvider>
   </BrowserRouter>
   <Toaster />
-  <footer className='text-center filter-label'>v0.0.5 - 27/07/2025</footer>
+  <footer className='text-center filter-label'>v0.0.6 - 08/03/2025</footer>
   </div>
   );
 }
