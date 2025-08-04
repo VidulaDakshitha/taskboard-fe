@@ -13,88 +13,32 @@ interface VendorDetailViewProps {
 }
 
 const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, onEdit }) => {
-  const [invoices, setInvoices] = useState<Invoice[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  // Sample data for the pie chart (hardcoded as requested)
-  const paymentData = [
-    { name: 'Paid', value: 45000, color: '#28C76F' },
-    { name: 'Outstanding', value: 25000, color: '#EA5455' },
-    { name: 'Overdue', value: 15000, color: '#FF9F43' }
-  ];
-
-  const totalAmount = paymentData.reduce((sum, item) => sum + item.value, 0);
-
-  useEffect(() => {
-    fetchVendorInvoices();
-  }, [vendor.id]);
-
-  const fetchVendorInvoices = async () => {
-    try {
-      setLoading(true);
-      // For now, we'll use sample invoice data since the API might not support vendor filtering
-      // In a real implementation, you would call the API with vendor_id filter
-      const sampleInvoices: Invoice[] = [
-        {
-          id: 1,
-          invoice_number: 'INV-2024-001',
-          vendor: vendor.id,
-          vendor_name: vendor.name,
-          property: vendor.property,
-          property_name: vendor.property_name,
-          amount: '2500.00',
-          currency: 'USD',
-          invoice_date: '2024-12-01',
-          due_date: '2024-12-25',
-          status: 'open',
-          created_on: '2024-12-01T00:00:00Z',
-          description: 'Monthly maintenance services',
-          days_overdue: 0,
-          is_overdue: false
-        },
-        {
-          id: 2,
-          invoice_number: 'INV-2024-002',
-          vendor: vendor.id,
-          vendor_name: vendor.name,
-          property: vendor.property,
-          property_name: vendor.property_name,
-          amount: '1800.00',
-          currency: 'USD',
-          invoice_date: '2024-11-15',
-          due_date: '2024-11-30',
-          status: 'overdue',
-          created_on: '2024-11-15T00:00:00Z',
-          description: 'Plumbing repair services',
-          days_overdue: 15,
-          is_overdue: true
-        },
-        {
-          id: 3,
-          invoice_number: 'INV-2024-003',
-          vendor: vendor.id,
-          vendor_name: vendor.name,
-          property: vendor.property,
-          property_name: vendor.property_name,
-          amount: '3200.00',
-          currency: 'USD',
-          invoice_date: '2024-10-01',
-          due_date: '2024-10-15',
-          status: 'paid',
-          created_on: '2024-10-01T00:00:00Z',
-          description: 'HVAC system upgrade',
-          days_overdue: 0,
-          is_overdue: false
-        }
+  // Generate payment data from vendor's financial summary
+  const generatePaymentData = () => {
+    if (!vendor.financial_summary) {
+      return [
+        { name: 'Paid', value: 0, color: '#28C76F' },
+        { name: 'Outstanding', value: 0, color: '#EA5455' },
+        { name: 'Overdue', value: 0, color: '#FF9F43' }
       ];
-      
-      setInvoices(sampleInvoices);
-    } catch (error) {
-      console.error('Error fetching vendor invoices:', error);
-    } finally {
-      setLoading(false);
     }
+
+    const { total_paid, total_outstanding, total_overdue } = vendor.financial_summary;
+    
+    return [
+      { name: 'Paid', value: total_paid, color: '#28C76F' },
+      { name: 'Outstanding', value: total_outstanding, color: '#EA5455' },
+      { name: 'Overdue', value: total_overdue, color: '#FF9F43' }
+    ];
   };
+
+  const paymentData = generatePaymentData();
+  const totalAmount = vendor.financial_summary?.total_invoice_amount || paymentData.reduce((sum, item) => sum + item.value, 0);
+
+  // Use vendor's recent invoices if available
+  const recentInvoices = vendor.recent_invoices || [];
 
   const getStatusBadge = (status: string, daysOverdue: number) => {
     let className = 'status-badge ';
@@ -201,6 +145,26 @@ const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, on
               <label>Address</label>
               <span>{vendor.address || 'N/A'}</span>
             </div>
+            {vendor.financial_summary && (
+              <>
+                <div className="info-item">
+                  <label>Total Invoice Amount</label>
+                  <span>{formatCurrency(vendor.financial_summary.total_invoice_amount)}</span>
+                </div>
+                <div className="info-item">
+                  <label>Total Paid</label>
+                  <span>{formatCurrency(vendor.financial_summary.total_paid)}</span>
+                </div>
+                <div className="info-item">
+                  <label>Total Outstanding</label>
+                  <span>{formatCurrency(vendor.financial_summary.total_outstanding)}</span>
+                </div>
+                <div className="info-item">
+                  <label>Total Overdue</label>
+                  <span>{formatCurrency(vendor.financial_summary.total_overdue)}</span>
+                </div>
+              </>
+            )}
           </div>
         </div>
 
@@ -262,18 +226,18 @@ const VendorDetailView: React.FC<VendorDetailViewProps> = ({ vendor, onClose, on
                 <div className="table-col">Amount</div>
                 <div className="table-col">Due Date</div>
                 <div className="table-col">Status</div>
-                <div className="table-col">Description</div>
+                <div className="table-col">Template</div>
               </div>
-              {invoices.map((invoice) => (
+              {recentInvoices.map((invoice) => (
                 <div key={invoice.id} className="table-row">
                   <div className="table-col">{invoice.invoice_number}</div>
                   <div className="table-col">{formatCurrency(invoice.amount, invoice.currency)}</div>
                   <div className="table-col">{format(new Date(invoice.due_date), 'MMM dd, yyyy')}</div>
                   <div className="table-col">{getStatusBadge(invoice.status, invoice.days_overdue)}</div>
-                  <div className="table-col">{invoice.description}</div>
+                  <div className="table-col">{invoice.invoice_template_name}</div>
                 </div>
               ))}
-              {invoices.length === 0 && (
+              {recentInvoices.length === 0 && (
                 <div className="no-data">
                   <p>No invoices found for this vendor</p>
                 </div>

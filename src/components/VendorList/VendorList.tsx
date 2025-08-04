@@ -47,8 +47,8 @@ export const VendorList: React.FC<VendorListProps> = ({ vendors, onView, onEdit 
       email: vendor.email,
       phone: vendor.phone,
       status: vendor.status,
-      invoices_count: vendor.invoices_count || 0,
-      total_outstanding: `$${(vendor.total_outstanding || 0).toFixed(2)}`,
+      invoices_count: vendor.recent_invoices?.length || 0,
+      total_outstanding: `$${(vendor.financial_summary?.total_outstanding || 0).toFixed(2)}`,
       actions: (
         <div className="d-flex gap-2">
           <button

@@ -2,6 +2,27 @@ import { authorizedapiCall } from '../utils/api_util.service';
 import axios from 'axios';
 // import { API_BASE_URL } from '../config';
 
+export interface VendorFinancialSummary {
+  total_invoice_amount: number;
+  total_paid: number;
+  total_outstanding: number;
+  total_overdue: number;
+}
+
+export interface VendorRecentInvoice {
+  id: number;
+  invoice_number: string;
+  vendor_name: string;
+  property_name: string;
+  invoice_template_name: string;
+  amount: string;
+  currency: string;
+  invoice_date: string;
+  due_date: string;
+  status: string;
+  days_overdue: number;
+}
+
 export interface Vendor {
   id: number;
   name: string;
@@ -16,11 +37,11 @@ export interface Vendor {
   vendor_template?: number;
   vendor_template_name?: string;
   custom_fields?: Record<string, any>;
+  is_active: boolean;
   created_on?: string;
   updated_on?: string;
-  invoices_count: number;
-  total_outstanding: number;
-  last_invoice_date?: string;
+  financial_summary?: VendorFinancialSummary;
+  recent_invoices?: VendorRecentInvoice[];
 }
 
 export interface VendorResponse {
@@ -80,10 +101,10 @@ class VendorManagementService {
     }
   }
 
-  async getVendorById(id: number): Promise<Vendor> {
+  async getVendorById(id: number): Promise<{ status: number; message: string; data: Vendor }> {
     try {
       const response = await authorizedapiCall(`${this.baseURL}/${id}/`);
-      return response.data;
+      return response;
     } catch (error) {
       console.error('Error fetching vendor:', error);
       throw error;

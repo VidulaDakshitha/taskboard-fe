@@ -30,9 +30,13 @@ const VendorDetailPage: React.FC = () => {
   const fetchVendor = async () => {
     try {
       setLoading(true);
-      const vendorData = await VendorManagementService.getVendorById(Number(id));
-      setVendor(vendorData);
-      setError(null);
+      const response = await VendorManagementService.getVendorById(Number(id));
+      if (response.status === 100) {
+        setVendor(response.data);
+        setError(null);
+      } else {
+        throw new Error('Failed to fetch vendor details');
+      }
     } catch (err) {
       setError('Failed to fetch vendor details. Please try again.');
       console.error('Error fetching vendor:', err);
