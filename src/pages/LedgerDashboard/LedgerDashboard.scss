@@ -1093,9 +1093,15 @@
           font-weight: 600;
           color: #667eea;
           transition: color 0.2s ease;
+          cursor: pointer;
+          text-decoration: underline;
+          text-decoration-color: transparent;
+          transition: all 0.2s ease;
 
           &:hover {
             color: #5a6fd8;
+            text-decoration-color: #5a6fd8;
+            transform: translateY(-1px);
           }
         }
 
@@ -1341,6 +1347,16 @@
         .invoice-number {
           font-weight: 600;
           color: #667eea;
+          cursor: pointer;
+          text-decoration: underline;
+          text-decoration-color: transparent;
+          transition: all 0.2s ease;
+
+          &:hover {
+            color: #5a6fd8;
+            text-decoration-color: #5a6fd8;
+            transform: translateY(-1px);
+          }
         }
 
         .vendor-info {

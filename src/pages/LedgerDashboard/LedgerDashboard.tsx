@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   LedgerDashboardService, 
   DashboardStats, 
@@ -16,6 +17,9 @@ import Pagination from '../../components/Pagination/Pagination';
 import './LedgerDashboard.scss';
 
 const LedgerDashboard: React.FC = () => {
+  // Navigation hook
+  const navigate = useNavigate();
+  
   // State for dashboard data
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [recentActivities, setRecentActivities] = useState<RecentActivity[]>([]);
@@ -363,6 +367,10 @@ const LedgerDashboard: React.FC = () => {
     }
   };
 
+  // Handle invoice number click to navigate to invoice detail
+  const handleInvoiceClick = (invoiceId: number) => {
+    navigate(`/invoice-management/${invoiceId}`);
+  };
 
 
   if (loading) {
@@ -869,27 +877,27 @@ const LedgerDashboard: React.FC = () => {
                       <span className="sort-icon" title="Click to sort">⚫</span>
                     </th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    {/* <th>Actions</th> */}
                   </tr>
                 </thead>
                 <tbody>
                   {/* Dynamic data from API */}
                   {openInvoices.map((invoice) => (
                     <tr key={invoice.id} className="invoice-row">
-                      <td className="invoice-number">{invoice.invoice_number}</td>
+                      <td className="invoice-number" onClick={() => handleInvoiceClick(invoice.id)}>{invoice.invoice_number}</td>
                       <td className="vendor-name">{invoice.vendor.name}</td>
                       <td className="amount">{formatCurrency(invoice.amount)}</td>
                       <td className="due-date">{formatDate(invoice.due_date)}</td>
                       <td>
                         <StatusBadge data={invoice.status} />
                       </td>
-                      <td className="actions">
+                      {/* <td className="actions">
                         <div className="action-buttons">
                           <button className="action-btn view" title="View invoice">👁️</button>
                           <button className="action-btn edit" title="Edit invoice">✏️</button>
                           <button className="action-btn delete" title="Delete invoice">🗑️</button>
                         </div>
-                      </td>
+                      </td> */}
                     </tr>
                   ))}
                 </tbody>
